@@ -45,6 +45,7 @@ h1 em{display:block;color:var(--red);letter-spacing:-.055em}
 .left{transform:rotate(-13deg);left:4%;top:11%}
 .right{transform:rotate(14deg);left:17%;top:6%}
 .front{transform:rotate(-3deg);top:9%;left:9%}
+.front img{object-position:50% 58%;aspect-ratio:1.32;filter:none}
 .front:before{content:"";position:absolute;top:-4%;left:33%;height:10%;width:35%;background:repeating-linear-gradient(90deg,#ceac7022 0 1px,transparent 1px 3px),#ebdbb5ce;transform:rotate(6deg);clip-path:polygon(0 0,100% 0,99% 19%,100% 38%,99% 70%,100% 100%,0 100%,1% 80%,0 60%,1% 27%);z-index:1}
 .front figcaption{position:absolute;bottom:2.5%;left:7%;font:italic clamp(17px,1.8vw,26px)/1.4 "Bradley Hand","Segoe Print",Georgia,serif;transform:rotate(-1deg);gap:10px}
 .front svg{color:var(--red);width:26px;height:26px;transform:rotate(9deg)}
@@ -111,7 +112,7 @@ header{height:70px}.brand{font-size:23px;gap:7px}.brand svg{width:27px}nav>a,nav
 <div class="album">
 <div class="print left"><img src="01-8623331.jpg" alt=""></div>
 <div class="print right"><img src="09-8623381.jpg" alt=""></div>
-<figure class="print front"><img src="08-8623431.jpg" alt="Three children running along the beach"><figcaption class="line">Summer by the sea<svg viewBox="0 0 28 26"><path d="M14 23C6 16-2 8 4 4c4-3 8 1 9 6C15 4 22 0 25 4c4 6-7 15-11 19Z"/></svg></figcaption></figure>
+<figure class="print front"><img src="sunset-38777028.jpg" alt="A family walking hand in hand along the beach at sunset"><figcaption class="line">Summer by the sea<svg viewBox="0 0 28 26"><path d="M14 23C6 16-2 8 4 4c4-3 8 1 9 6C15 4 22 0 25 4c4 6-7 15-11 19Z"/></svg></figcaption></figure>
 <img class="envelope" src="envelope.svg" alt="">
 </div>
 </section>
@@ -129,7 +130,7 @@ header{height:70px}.brand{font-size:23px;gap:7px}.brand svg{width:27px}nav>a,nav
 <details id="support"><summary data-ko="무료인가요?">Is it free?</summary><p><span data-ko="네, 베타는 무료예요. 후원해도 열리는 기능은 없어요. 마음에 드셨다면 커피 한 잔으로 응원해 주세요. 혼자 만들고 있고, 후원은 앱을 계속 다듬는 데 쓰여요.">Yes. The beta is free, and supporting it unlocks nothing extra. If it made something you love, you can buy me a coffee. It’s built by one person, and support keeps it improving.</span><span class="sup" id="supLinks"></span></p></details>
 </div></section>
 </main>
-<footer><span>Beta Studio　/　Memory Film　·　2.3.0-beta.2</span><span>Photos © Kampus Production · Pexels</span><span class="line" style="gap:24px"><a href="#support" id="supFoot" data-ko="후원하기">Support</a><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></span></footer>
+<footer><span>Beta Studio　/　Memory Film　·　2.3.0-beta.2</span><span><a href="https://www.pexels.com/photo/family-strolling-on-tropical-beach-at-sunset-38777028/" data-ko="노을 사진 · Pexels">Sunset photo · Pexels</a>　/　<span data-ko="배경 사진 · Kampus Production">Other photos · Kampus Production</span></span><span class="line" style="gap:24px"><a href="#support" id="supFoot" data-ko="후원하기">Support</a><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></span></footer>
 </div>
 <dialog aria-labelledby="sampleLabel"><div class="player"><span id="sampleLabel" data-ko="일러스트로 만든 예시 영상 · 무음">Sample film with illustrations · Silent</span><button id="close" aria-label="Close">×</button></div><video src="sample.mp4" controls playsinline muted preload="none" poster="cover.jpg"></video></dialog>
 <script>
@@ -164,7 +165,7 @@ lang.onclick=()=>{
  lang.querySelector('b').textContent=ko?'English':'한국어'
  for(const [el,en] of text)el.textContent=ko?el.dataset.ko:en
  closeButton.ariaLabel=ko?'닫기':'Close'
- document.querySelector('.front img').alt=ko?'해변을 달리는 아이 셋':'Three children running along the beach'
+ document.querySelector('.front img').alt=ko?'노을 지는 해변에서 손을 잡고 걷는 세 식구':'A family walking hand in hand along the beach at sunset'
 }
 document.querySelector('#watch').onclick=()=>{modal.showModal();video.play().catch(()=>{})}
 closeButton.onclick=()=>modal.close()
