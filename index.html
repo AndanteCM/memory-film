@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Film · Beta Studio</title>
+<link rel="icon" href="envelope.svg">
+<style>
+*{box-sizing:border-box}
+:root{--red:#943f31;--ink:#302824;--line:#dcd2c4;--muted:#695f56;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:#faf7ef;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;word-break:keep-all}
+.wrap{width:min(1160px,88%);margin:auto}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;padding:0}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:3px solid #28657b;outline-offset:5px}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+header,nav,.brand,.line,.actions,footer,.title,.player{display:flex;align-items:center}
+header,footer,.player{justify-content:space-between}
+header{height:89px;border-bottom:1px solid var(--line)}
+.brand{font:700 27px var(--serif);letter-spacing:-1.35px;gap:10px}
+.brand svg{width:32px;height:32px;color:var(--red)}
+nav{gap:34px;font-size:15px;font-weight:500}
+nav span{color:#796f65;display:flex;gap:8px;align-items:center}
+nav small{background:#eee7da;color:#685d50;border-radius:30px;padding:3px 9px;font-size:11px}
+#lang{gap:7px;border-left:1px solid var(--line);padding-left:26px}
+#lang svg{width:17px}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(64px,7vw,100px) 0 clamp(70px,8vw,114px)}
+.eyebrow{color:var(--red);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;gap:10px}
+.eyebrow svg{width:23px;height:23px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(64px,7.05vw,100px)/1 var(--serif);letter-spacing:-.064em;margin:20px 0 25px}
+h1 em{display:block;color:var(--red);letter-spacing:-.055em}
+.intro{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:430px;line-height:1.58;letter-spacing:-.016em;text-wrap:pretty}
+.actions{gap:25px;margin:33px 0 15px;flex-wrap:wrap}
+#get,#watch{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+#get{background:var(--red);color:#fffaf2;border-radius:12px;padding:16px 22px;box-shadow:0 3px 5px #59241214}
+#get:hover{background:#783227}
+#get:not([href]){background:#e3dacb;color:#62544a;cursor:default}
+#watch svg{width:25px;height:25px;color:var(--red)}
+.meta{font-size:13px;color:var(--muted)}
+.album{position:relative;width:100%;aspect-ratio:1.27;isolation:isolate}
+.print{position:absolute;width:78%;left:11%;top:7%;padding:2.3% 2.3% 10%;background:#fffdf7;box-shadow:0 14px 28px #452b1629,0 2px 6px #432c161c;border-radius:2px;transform:rotate(5deg)}
+.print img{display:block;width:100%;aspect-ratio:1.385;object-fit:cover;filter:sepia(.12)}
+.left{transform:rotate(-13deg);left:4%;top:11%}
+.right{transform:rotate(14deg);left:17%;top:6%}
+.front{transform:rotate(-3deg);top:9%;left:9%}
+.front:before{content:"";position:absolute;top:-4%;left:33%;height:10%;width:35%;background:repeating-linear-gradient(90deg,#ceac7022 0 1px,transparent 1px 3px),#ebdbb5ce;transform:rotate(6deg);clip-path:polygon(0 0,100% 0,99% 19%,100% 38%,99% 70%,100% 100%,0 100%,1% 80%,0 60%,1% 27%);z-index:1}
+.front figcaption{position:absolute;bottom:2.5%;left:7%;font:italic clamp(17px,1.8vw,26px)/1.4 "Bradley Hand","Segoe Print",Georgia,serif;transform:rotate(-1deg);gap:10px}
+.front svg{color:var(--red);width:26px;height:26px;transform:rotate(9deg)}
+.envelope{position:absolute;width:34%;bottom:-6%;right:-1%;transform:rotate(11deg);filter:drop-shadow(0 10px 7px #54351526)}
+#steps{border-block:1px solid var(--line);padding:48px 0 54px}
+h2{font:normal clamp(34px,3.4vw,49px)/1.15 var(--serif);letter-spacing:-.05em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px}
+article{padding:0 10%;border-left:1px solid var(--line)}
+article:first-child{padding-left:0;border:0}
+article:last-child{padding-right:0}
+.title{gap:12px;margin-bottom:10px}
+.title svg{width:29px;height:29px;color:var(--red);stroke-width:1.45}
+h3{font-size:20px;letter-spacing:-.035em}
+article p,details p{color:var(--muted)}
+.help{display:grid;grid-template-columns:1fr 2fr;padding:55px 0 65px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-child{padding-top:7px}
+summary{list-style:none;cursor:pointer;font-size:18px;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--red)}
+details[open] summary:after{content:"−"}
+details p{margin:12px 20px 0 0}
+.sup{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px}
+.sup a{color:var(--red);font-weight:600;border-bottom:1px solid currentColor}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:25px 0;gap:12px;flex-wrap:wrap}
+dialog{width:min(960px,94%);background:#191614;border:none;padding:0;color:#fff9ef;border-radius:15px}
+dialog::backdrop{background:#211910cb}
+.player{padding:12px 20px;font-size:14px}
+#close{color:inherit;font-size:25px;width:36px}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:78vh;background:black}
+:lang(ko) h1{font:700 clamp(46px,5vw,72px)/1.22 "AppleMyungjo",serif}
+:lang(ko) h1 em{font-style:normal}
+:lang(ko) h2{font:700 clamp(27px,2.5vw,38px)/1.3 "AppleMyungjo",serif}
+@media(max-width:1050px){.actions{gap:17px}#get,#watch{font-size:14px}#get{padding:14px 15px}nav{gap:20px}.intro{max-width:95%}}
+@media(max-width:850px){
+header{height:70px}.brand{font-size:23px;gap:7px}.brand svg{width:27px}nav>a,nav span{display:none}#lang{border:0;padding:7px}
+.hero{display:flex;flex-direction:column;padding:40px 0 50px;text-align:center}
+.copy{display:contents}.eyebrow{font-size:12px}h1{font-size:clamp(48px,13vw,72px);margin:12px 0 0} :lang(ko) h1{font-size:clamp(34px,9vw,52px)}
+.album{order:1;width:min(95%,450px);margin:24px auto 29px}.intro{order:2;font-size:16px;max-width:400px}.actions{order:3;margin:23px 0 13px;justify-content:center}.meta{order:4;font-size:12px}
+.front figcaption{font-size:clamp(14px,4vw,21px);bottom:1.5%}.front svg{width:17px}
+.steps,.help{grid-template-columns:1fr;gap:26px}article{padding:0;border:none}#steps,.help{padding:36px 0}.title{margin-bottom:6px}h3,summary{font-size:17px}article p,details p{font-size:15px}footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="4" fill="currentColor"/><path stroke="#faf7ef" stroke-width="2.5" stroke-dasharray="1 5" d="M7 9h20M7 23h20"/><path d="m14 13 5 3-5 3Z" stroke="#faf7ef" fill="#faf7ef"/></svg>Beta Studio</a>
+<nav><a href="#steps" data-ko="사용 방법">How it works</a><a href="#help" data-ko="자주 묻는 질문">FAQ</a><span>Shorts <small data-ko="준비 중">Coming soon</small></span>
+<button id="lang" class="line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><b>한국어</b></button></nav>
+</header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="line eyebrow"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M7 4v16M17 4v16M2 9h5m10 0h5M2 15h5m10 0h5"/></svg>Memory Film</div>
+<h1><span data-ko="함께한 순간을">Your photos,</span> <em data-ko="한 편의 영화로.">in motion.</em></h1>
+<p class="intro" data-ko="사진과 동영상을 고르면 음악에 맞춰 한 편의 영화가 완성돼요. 끝에는 직접 쓴 편지를 담아 보세요.">Turn photos and videos into a film with music. Add a letter at the end to say what the pictures can’t.</p>
+<div class="actions">
+<a id="get" href="https://github.com/AndanteCM/memory-film/releases/download/v2.3.0-beta.2/MemoryFilm-2.3.0-beta.2-arm64.dmg"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-ko="Mac 베타 준비 중">Mac beta coming soon</span></a>
+<button id="watch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg><span data-ko="예시 영상 보기">Watch sample</span></button>
+</div>
+<p class="meta" data-ko="무료　·　Apple Silicon Mac 전용　·　회원가입 없이 사용">Free beta　·　Apple silicon Macs　·　No sign-up</p>
+</div>
+<div class="album">
+<div class="print left"><img src="01-8623331.jpg" alt=""></div>
+<div class="print right"><img src="09-8623381.jpg" alt=""></div>
+<figure class="print front"><img src="08-8623431.jpg" alt="Three children running along the beach"><figcaption class="line">Summer by the sea<svg viewBox="0 0 28 26"><path d="M14 23C6 16-2 8 4 4c4-3 8 1 9 6C15 4 22 0 25 4c4 6-7 15-11 19Z"/></svg></figcaption></figure>
+<img class="envelope" src="envelope.svg" alt="">
+</div>
+</section>
+<section id="steps">
+<h2 data-ko="첫 영화를 만드는 세 단계">How it works</h2>
+<div class="steps">
+<article><div class="title"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="19" height="18" rx="2"/><path d="M3 8v15q0 2 2 2h15M6 17l6-6 6 6 3-3 4 4"/><circle cx="19" cy="8" r="2"/></svg><h3 data-ko="사진과 영상 고르기">Pick your moments</h3></div><p data-ko="사진과 동영상을 합쳐 10개 이상 고르세요. 앱에 있는 예시 사진 12장으로 먼저 해봐도 좋아요.">Choose at least 10 photos or clips, or try the 12 sample photos in the app.</p></article>
+<article><div class="title"><svg viewBox="0 0 28 28"><path d="M10 20V6l14-3v14M10 11l14-3"/><ellipse cx="6" cy="21" rx="4" ry="3"/><ellipse cx="20" cy="18" rx="4" ry="3"/></svg><h3 data-ko="음악과 편지 더하기">Make it personal</h3></div><p data-ko="기본 음악을 그대로 쓰거나 좋아하는 곡을 넣으세요. 편지를 쓰면 마지막 장면에 담겨요.">Keep the built-in music or choose your own song. Write a few lines for the final scene if you like.</p></article>
+<article><div class="title"><svg viewBox="0 0 28 28"><rect x="2" y="5" width="24" height="18" rx="3"/><path d="m12 10 6 4-6 4Z"/></svg><h3 data-ko="영화 만들기">Create your film</h3></div><p data-ko="‘영상 만들기’를 누르고 Mac을 켜 두세요. 완성된 MP4는 동영상 폴더의 Memory Film에 저장돼요.">Click Create film and keep your Mac awake. Find your finished MP4 in Movies → Memory Film.</p></article>
+</div></section>
+<section class="help" id="help"><h2 data-ko="자주 묻는 질문">FAQ</h2><div>
+<details><summary data-ko="어떻게 설치하나요?">How do I install the beta?</summary><p data-ko="Apple Silicon Mac에서 DMG 파일을 열고 Beta Studio Beta를 응용 프로그램 폴더로 옮기세요. 앱을 실행하고 봉투 모양의 Memory Film을 선택하세요.">On an Apple silicon Mac, open the DMG and drag Beta Studio Beta into Applications. Launch it and select the Memory Film envelope.</p></details>
+<details><summary data-ko="사진과 편지는 어디에 저장되나요?">Do my photos leave my Mac?</summary><p data-ko="사진과 편지는 Mac 안에서만 처리해요. 계정을 만들거나 파일을 업로드할 필요가 없어요.">Your Mac processes your photos and letter locally. No account or upload is needed.</p></details>
+<details><summary data-ko="완성한 영상을 공유해도 되나요?">How do I credit the music?</summary><p data-ko="기본 음악을 썼다면 MP4와 함께 저장된 .credits.txt의 출처를 영상 설명에 붙여 주세요. 직접 고른 곡은 공유 권한을 확인하세요.">For built-in music, paste the credits from the .credits.txt file next to your MP4 into the video description. For your own song, check permission before sharing.</p></details>
+<details id="support"><summary data-ko="무료인가요?">Is it free?</summary><p><span data-ko="네, 베타는 무료예요. 후원해도 열리는 기능은 없어요. 마음에 드셨다면 커피 한 잔으로 응원해 주세요. 혼자 만들고 있고, 후원은 앱을 계속 다듬는 데 쓰여요.">Yes. The beta is free, and supporting it unlocks nothing extra. If it made something you love, you can buy me a coffee. It’s built by one person, and support keeps it improving.</span><span class="sup" id="supLinks"></span></p></details>
+</div></section>
+</main>
+<footer><span>Beta Studio　/　Memory Film　·　2.3.0-beta.2</span><span>Photos © Kampus Production · Pexels</span><span class="line" style="gap:24px"><a href="#support" id="supFoot" data-ko="후원하기">Support</a><a href="#top" data-ko="맨 위로 ↑">Back to top ↑</a></span></footer>
+</div>
+<dialog aria-labelledby="sampleLabel"><div class="player"><span id="sampleLabel" data-ko="일러스트로 만든 예시 영상 · 무음">Sample film with illustrations · Silent</span><button id="close" aria-label="Close">×</button></div><video src="sample.mp4" controls playsinline muted preload="none" poster="cover.jpg"></video></dialog>
+<script>
+const get=document.querySelector('#get'),lang=document.querySelector('#lang')
+if(get.hasAttribute('href')){
+ get.removeAttribute('aria-disabled')
+ const label=get.querySelector('span')
+ label.textContent='Download for Mac'
+ label.dataset.ko='Mac용 다운로드'
+}
+// Donation links. Fill a link in and its button appears; leave every link
+// empty and the FAQ item and footer link disappear. Built before `text` below
+// so the language switch picks up the button labels.
+const SUPPORT={
+ kofi:'https://ko-fi.com/deskmate',  // for visitors paying from abroad
+ toss:'',  // https://toss.me/<id> — for Korean visitors
+}
+const supLinks=document.querySelector('#supLinks')
+for(const [url,en,ko] of [[SUPPORT.kofi,'Buy me a coffee on Ko-fi','Ko-fi로 커피 한 잔 사주기'],[SUPPORT.toss,'Support with Toss','토스로 후원하기']]){
+ if(!url)continue
+ const a=Object.assign(document.createElement('a'),{href:url,target:'_blank',rel:'noopener',textContent:en})
+ a.dataset.ko=ko
+ supLinks.append(a)
+}
+if(!supLinks.children.length){document.querySelector('#support').remove();document.querySelector('#supFoot').remove()}
+else document.querySelector('#supFoot').onclick=()=>{document.querySelector('#support').open=true}
+const text=[...document.querySelectorAll('[data-ko]')].map(el=>[el,el.textContent])
+const modal=document.querySelector('dialog'),video=document.querySelector('video'),closeButton=document.querySelector('#close')
+lang.onclick=()=>{
+ const ko=document.documentElement.lang!=='ko'
+ document.documentElement.lang=ko?'ko':'en'
+ lang.querySelector('b').textContent=ko?'English':'한국어'
+ for(const [el,en] of text)el.textContent=ko?el.dataset.ko:en
+ closeButton.ariaLabel=ko?'닫기':'Close'
+ document.querySelector('.front img').alt=ko?'해변을 달리는 아이 셋':'Three children running along the beach'
+}
+document.querySelector('#watch').onclick=()=>{modal.showModal();video.play().catch(()=>{})}
+closeButton.onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+modal.onclose=()=>video.pause()
+</script>
+</body></html>
